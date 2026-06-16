@@ -1,0 +1,7 @@
+{
+  "desc": "Configuration for Mini Program sitemap. See https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html for details.",
+  "rules": [{
+  "action": "allow",
+  "page": "*"
+  }]
+}

@@ -1,0 +1,86 @@
+<view class="page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">🏗️ 立面图生成</text>
+    <text class="subtitle">上传语义分割图 → AI 自动生成建筑立面图</text>
+  </view>
+
+  <view class="section">
+    <!-- ===== 未选择图片：上传区域 ===== -->
+    <view wx:if="{{!tempFilePath}}" class="upload-zone" bindtap="chooseImage">
+      <view class="upload-icon">
+        <image src="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 32V12m0 0l-6 6m6-6l6 6' stroke='%239CA3AF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 32v6a4 4 0 004 4h24a4 4 0 004-4v-6' stroke='%239CA3AF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" mode="widthFix" style="width:56rpx;height:56rpx" />
+      </view>
+      <text class="upload-text">点击或拖拽选择语义分割图</text>
+      <text class="upload-hint">支持 PNG / JPG 格式</text>
+    </view>
+
+    <!-- ===== 已选择图片：内容区域 ===== -->
+    <view wx:else class="content-area">
+      <!-- 图片并排对比 -->
+      <view class="panels">
+        <!-- 输入图片 -->
+        <view class="panel">
+          <view class="panel-header">
+            <text class="panel-label">📥 输入（语义分割图）</text>
+          </view>
+          <image class="panel-img" src="{{tempFilePath}}" mode="aspectFill" />
+        </view>
+
+        <!-- 输出图片 -->
+        <view class="panel">
+          <view class="panel-header">
+            <text class="panel-label">📤 输出（立面图）</text>
+          </view>
+
+          <!-- 有结果 -->
+          <block wx:if="{{resultImage}}">
+            <image
+              class="panel-img panel-img-result"
+              src="{{resultImage}}"
+              mode="aspectFill"
+              bindtap="previewImage"
+            />
+          </block>
+
+          <!-- 无结果：加载中或等待 -->
+          <view wx:else class="panel-placeholder">
+            <view wx:if="{{uploading}}" class="loading-wrap">
+              <view class="spinner"></view>
+              <text class="loading-text">{{stage === 'uploading' ? '上传中...' : 'AI 生成中...'}}</text>
+            </view>
+            <view wx:else class="waiting-wrap">
+              <text class="waiting-text">等待生成</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="actions">
+        <button
+          wx:if="{{!resultImage && !uploading}}"
+          class="btn btn-primary"
+          bindtap="generate"
+        >🪄 生成立面图</button>
+
+        <button
+          wx:elif="{{resultImage}}"
+          class="btn btn-primary"
+          bindtap="saveToAlbum"
+        >💾 保存到相册</button>
+
+        <button
+          class="btn btn-secondary {{uploading ? 'btn-disabled' : ''}}"
+          disabled="{{uploading}}"
+          bindtap="reset"
+        >🔄 重新选择</button>
+      </view>
+    </view>
+
+    <!-- 错误提示 -->
+    <view wx:if="{{error}}" class="error-bar">
+      <text class="error-text">⚠️ {{error}}</text>
+    </view>
+  </view>
+</view>

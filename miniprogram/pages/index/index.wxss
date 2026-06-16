@@ -1,0 +1,224 @@
+/* ── 页面基础 ────────────────────────────────── */
+page {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.page {
+  padding: 40rpx 32rpx 60rpx;
+}
+
+/* ── Header ──────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -1px;
+  margin-bottom: 6rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* ── Section ─────────────────────────────────── */
+.section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  padding: 40rpx;
+}
+
+/* ── Upload Zone ─────────────────────────────── */
+.upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 100rpx 40rpx;
+  border: 4rpx dashed #d1d5db;
+  border-radius: 20rpx;
+  background: #fafbfc;
+  transition: border-color 0.2s;
+}
+
+.upload-zone:active {
+  border-color: #4a90d9;
+  background: #f0f7ff;
+}
+
+.upload-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 8rpx;
+}
+
+.upload-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #374151;
+}
+
+.upload-hint {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* ── Content Area ────────────────────────────── */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+/* ── Image Panels ────────────────────────────── */
+.panels {
+  display: flex;
+  gap: 24rpx;
+}
+
+.panel {
+  flex: 1;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panel-header {
+  padding: 14rpx 16rpx;
+  background: #f9fafb;
+  border-bottom: 2rpx solid #e5e7eb;
+}
+
+.panel-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.5px;
+}
+
+.panel-img {
+  display: block;
+  width: 100%;
+  height: 310rpx;
+  background: #f3f4f6;
+}
+
+.panel-img-result:active {
+  opacity: 0.85;
+}
+
+.panel-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 310rpx;
+  background: #f9fafb;
+}
+
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e5e7eb;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text,
+.waiting-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+.waiting-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Action Buttons ──────────────────────────── */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240rpx;
+  height: 88rpx;
+  padding: 0 40rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  border-radius: 16rpx;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: #4a90d9;
+  color: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.35);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #374151;
+  border: 2rpx solid #d1d5db;
+}
+
+.btn-secondary:active {
+  background: #f9fafb;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+}
+
+/* ── Error ───────────────────────────────────── */
+.error-bar {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  background: #fef2f2;
+  border: 2rpx solid #fecaca;
+  border-radius: 16rpx;
+}
+
+.error-text {
+  font-size: 26rpx;
+  color: #dc2626;
+  line-height: 1.5;
+}

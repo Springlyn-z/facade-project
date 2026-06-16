@@ -1,0 +1,39 @@
+# ── 构建上下文排除 ─────────────────────────────────────────────────────────
+# 这些文件/目录不会被复制到 Docker 镜像中
+
+# 本地 Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc*
+
+# 上传目录（运行时用卷挂载）
+uploads/
+*.png
+*.jpg
+*.jpeg
+
+# 本地环境
+venv/
+.venv/
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 前端（非后端构建内容）
+frontend/
+node_modules/

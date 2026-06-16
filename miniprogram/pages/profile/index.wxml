@@ -1,0 +1,26 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view wx:else class="card">
+    <view class="avatar">
+      <text class="avatar-text">{{userInfo.username ? userInfo.username[0].toUpperCase() : '?'}}</text>
+    </view>
+    <view class="info">
+      <text class="username">{{userInfo.username || '-'}}</text>
+      <text class="email">{{userInfo.email || '-'}}</text>
+      <text class="meta" wx:if="{{userInfo.created_at}}">
+        注册时间: {{userInfo.created_at.slice(0, 10)}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="btn-logout" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

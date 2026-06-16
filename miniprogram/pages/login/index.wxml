@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="card">
+    <!-- 标题 -->
+    <view class="card-title">立面图生成</view>
+    <view class="card-subtitle">登录以使用 AI 立面生成服务</view>
+
+    <!-- Tab 切换 -->
+    <view class="tabs">
+      <view
+        class="tab {{activeTab === 'login' ? 'tab--active' : ''}}"
+        data-tab="login"
+        bindtap="switchTab"
+      >登录</view>
+      <view
+        class="tab {{activeTab === 'register' ? 'tab--active' : ''}}"
+        data-tab="register"
+        bindtap="switchTab"
+      >注册</view>
+    </view>
+
+    <!-- ======== 登录表单 ======== -->
+    <block wx:if="{{activeTab === 'login'}}">
+      <view class="form">
+        <input
+          class="input"
+          placeholder="用户名"
+          value="{{loginForm.username}}"
+          data-form="login"
+          data-field="username"
+          bindinput="onInput"
+        />
+        <input
+          class="input"
+          placeholder="密码"
+          password
+          value="{{loginForm.password}}"
+          data-form="login"
+          data-field="password"
+          bindinput="onInput"
+        />
+        <button
+          class="btn btn--primary"
+          loading="{{loading}}"
+          disabled="{{loading}}"
+          bindtap="handleLogin"
+        >登录</button>
+      </view>
+    </block>
+
+    <!-- ======== 注册表单 ======== -->
+    <block wx:if="{{activeTab === 'register'}}">
+      <view class="form">
+        <input
+          class="input"
+          placeholder="用户名"
+          value="{{registerForm.username}}"
+          data-form="register"
+          data-field="username"
+          bindinput="onInput"
+        />
+        <input
+          class="input"
+          placeholder="邮箱"
+          value="{{registerForm.email}}"
+          data-form="register"
+          data-field="email"
+          bindinput="onInput"
+        />
+        <input
+          class="input"
+          placeholder="密码"
+          password
+          value="{{registerForm.password}}"
+          data-form="register"
+          data-field="password"
+          bindinput="onInput"
+        />
+        <button
+          class="btn btn--primary"
+          loading="{{loading}}"
+          disabled="{{loading}}"
+          bindtap="handleRegister"
+        >注册</button>
+      </view>
+    </block>
+
+    <!-- 错误提示 -->
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+  </view>
+</view>

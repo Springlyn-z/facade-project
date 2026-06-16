@@ -1,0 +1,81 @@
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+venv/
+.venv/
+.env/
+.env.local
+.env.*.local
+
+# ============================
+# Uploaded images
+# ============================
+backend/uploads/
+
+# ============================
+# ML model files (too large for GitHub)
+# ============================
+*.pth
+*.ckpt
+*.pt
+*.onnx
+*.bin  # HuggingFace model weights
+
+# ============================
+# IDE / Editor
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# ============================
+# OS files
+# ============================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ============================
+# Node / Frontend
+# ============================
+node_modules/
+.vite/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# ============================
+# Docker
+# ============================
+.docker/
+
+# ============================
+# WeChat Mini Program
+# ============================
+miniprogram/project.private.config.json
+
+# ============================
+# Claude Code (local settings override)
+# ============================
+.claude/settings.local.json
+
+# ============================
+# Logs & databases
+# ============================
+*.log
+*.sqlite3
+*.db
+.env
